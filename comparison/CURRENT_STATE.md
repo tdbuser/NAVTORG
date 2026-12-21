@@ -62,3 +62,15 @@
 - Edit mode now reformats stored prices and phone numbers for display.
 - Submission validates type, deal, positive price and exactly 9 local phone digits.
 - Source and Pages copy synchronized. Browser runtime testing is still pending.
+
+
+## 2026-12-22 — One-pass realtor intake
+
+- Seller form redesigned as a single-screen, question-led intake: all key answers are visible in one pass instead of forcing a multi-step wizard.
+- Primary fields: property/deal type, price/currency, phone, city, room count, apartment floor, total building floors, repair, furniture, payment terms.
+- Added building type (entrance/stairwell or gallery) and separate optional furniture price; retained existing price-without-furniture field for compatibility.
+- Added optional nearby amenities/landmarks text field.
+- Apartment quick-save now requires city, rooms, apartment floor and total building floors; floor cannot exceed building height; 1–3-floor buildings are rejected under NAVTORG rules.
+- Optional details are visible in the expanded secondary section; this prototype still saves to browser-local storage only.
+- Source HTML and Pages copy synchronized to identical content SHA `2606614a2400c7492de0d3a96df4463ff3654f28`.
+- Runtime test in iPhone Safari/desktop has not been performed.
