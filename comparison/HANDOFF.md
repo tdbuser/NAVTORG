@@ -30,3 +30,17 @@
 
 ## Проверка
 Кодовые проверки наличия компонентов выполнены. Полноценный браузерный тест не состоялся: подключённый браузер недоступен в этом сеансе, а загрузка внешнего файла через локальную среду не удалась. Не заявлять, что iPhone-визуал или звук уже проверены. Следующий шаг — открыть Pages на iPhone Safari и проверить весь мастер, wheel, цифровые клавиатуры, сохранение, редактирование и пропуск необязательных полей.
+
+
+## Latest owner direction — minimal redesign (2026-12-22)
+
+The previous red/white, multi-step-heavy visual direction is superseded. Use SOMSACHI's philosophy: one screen, one clear action, minimal copy, no unnecessary confirmations. Adapt it to real estate:
+- Search and listings first.
+- Compact add form: property type, deal, currency/price, phone, one save action.
+- Optional details stay collapsed.
+- Black #111111 + warm yellow #FFD400 + off-white #F5F5F1 + white.
+- No red accents, gradients, heavy shadows, decorative metrics or fake data.
+- Preserve all existing data operations, eligibility rules, source URL queue and V0.1 isolation.
+
+### Current implementation status
+A CSS-first redesign has been committed to comparison/index.html and synced to door/navtorg-v2/index.html. The presentation override shows the core wizard sections together as a compact form while retaining existing JavaScript handlers. This needs real iPhone Safari and desktop regression testing; do not claim tested.
