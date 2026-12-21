@@ -66,3 +66,17 @@ A CSS-first redesign has been committed to comparison/index.html and synced to d
 - Phone input normalizes local/pasted Uzbek numbers to `+998 XX XXX XX XX` on screen and stores `+998XXXXXXXXX`.
 - Edit mode formats existing values; save validates type, deal, positive amount and exactly nine local phone digits.
 - Do not claim runtime tested. Next: test iPhone Safari with `350000000`, `1 250 000`, USD `1250`, local phone `901234567`, pasted `+998901234567`, pasted `00998901234567`, incomplete phone and empty/zero amount. Confirm edit, save, reset and JSON round-trip.
+
+
+## 2026-12-22 — Current handoff update: realtor-style seller intake
+
+### Latest implementation
+- Seller entry is now presented as a single-screen, question-led form rather than a forced multi-step wizard.
+- Added building type (подъездный/галерейный), furniture extra price, and optional nearby amenities.
+- Apartment save requires city, rooms, floor and total building floors; validates floor <= building floors and rejects buildings with 1–3 floors.
+- Source: `comparison/index.html` in `tdbuser/NAVTORG`.
+- Pages: `https://tdbuser.github.io/door/navtorg-v2/` (`tdbuser/door/navtorg-v2/index.html`). Source and Pages content SHA: `2606614a2400c7492de0d3a96df4463ff3654f28`.
+
+### Not verified
+- No real iPhone Safari or desktop runtime test has been run. Check the full one-screen form, price and phone entry, wheel selectors, save/edit flow, local database preservation, export/import.
+- Do not describe the result as AI speech recognition: the current interaction is structured conversational UI, not natural-language AI parsing.
