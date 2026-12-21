@@ -40,3 +40,14 @@
 - В колесе добавлен тихий звуковой щелчок, если браузер разрешает Web Audio.
 - Сохранённые объявления можно открыть на шаге контакта и дополнить; после нового сохранения мастер возвращается к первому шагу.
 - Код синхронизирован с копией Pages. Браузерный runtime-тест на iPhone пока не выполнен; звук и внешний вид колеса требуют проверки на реальном устройстве.
+
+
+## 2026-12-22 — Minimal redesign implementation
+
+- Replaced the previous red/white styling with the SOMSACHI-inspired black/yellow/off-white visual system.
+- Changed the desktop navigation from a fixed colored sidebar to a compact white top navigation; mobile navigation remains horizontally scrollable.
+- Reduced decorative dashboard content and removed the dashboard activity/chart grid from the visible layout.
+- The add form now presents its core fields together on one compact screen through a CSS presentation override; the existing data model and validation handlers remain in place.
+- Optional listing details remain collapsed and progressively editable.
+- Source and GitHub Pages copies are synchronized.
+- This is a code-level UI change only. It has not yet been runtime-tested in Safari or desktop browser. Confirm that all form steps, validation, save/edit, filters and import/export still behave correctly.
