@@ -56,3 +56,13 @@ A CSS-first redesign has been committed to comparison/index.html and synced to d
 - The form visually shows type, deal, currency/price and phone together; redundant wizard heading/progress/Continue control are hidden. Save remains the only primary form action.
 - Source and Pages HTML copies were synchronized with matching content SHA.
 - No browser runtime test has been completed. Next: open the Pages URL on iPhone Safari and desktop; test save, invalid input, edit, optional details, search/filter, import/export and rule statuses before further UI refinement.
+
+
+## Handoff — amount and phone fields rebuilt (2026-12-22)
+- Latest source: `comparison/index.html`, commit `ea02403b1648a562e44d1ea9efd7cf9dc058b87d`.
+- Pages copy synchronized after this commit; check current `door/navtorg-v2/index.html` before further changes.
+- Price handling is now a single digits-only integer formatter; no duplicated listeners or stale Continue-button reference.
+- Currency presentation: UZS as “сум”; USD as “$”. Optional price-without-furniture shares the formatter.
+- Phone input normalizes local/pasted Uzbek numbers to `+998 XX XXX XX XX` on screen and stores `+998XXXXXXXXX`.
+- Edit mode formats existing values; save validates type, deal, positive amount and exactly nine local phone digits.
+- Do not claim runtime tested. Next: test iPhone Safari with `350000000`, `1 250 000`, USD `1250`, local phone `901234567`, pasted `+998901234567`, pasted `00998901234567`, incomplete phone and empty/zero amount. Confirm edit, save, reset and JSON round-trip.
