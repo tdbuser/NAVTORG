@@ -80,3 +80,8 @@ A CSS-first redesign has been committed to comparison/index.html and synced to d
 ### Not verified
 - No real iPhone Safari or desktop runtime test has been run. Check the full one-screen form, price and phone entry, wheel selectors, save/edit flow, local database preservation, export/import.
 - Do not describe the result as AI speech recognition: the current interaction is structured conversational UI, not natural-language AI parsing.
+
+
+### Follow-up adjustment
+- Details are expanded by default for one-pass completion; separate furniture price now receives amount formatting and edit restoration.
+- Latest source and Pages content SHA: `1f91ea60e0e9c1347d9937aab07e48d8215858ea`.
