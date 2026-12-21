@@ -100,3 +100,12 @@ For a residential apartment listing, the following are core fields, not optional
 - The saved listing remains editable. The user can return from the listings table using “Дополнить”, fill optional fields and save changes without creating a duplicate.
 - If information needed for NAVTORG's eligibility rules is absent, preserve the listing but mark it for review; do not block basic saving.
 - Invalid phone or missing/invalid price still blocks saving because a listing must be contactable and have a stated price.
+
+
+## 12. Owner clarification — sequential one-field-at-a-time interaction, 2026-12-22
+- Only one primary question is visible at a time. Selecting an answer reveals the next step; previous steps are hidden from the active view.
+- Core sequence: property type → sale/rent mode → currency and price → contact phone → save.
+- The price field uses inputmode="numeric"; phone uses a telephone/numeric keypad. Do not expose an alphabetic keyboard for numeric entry.
+- The optional details area is also progressive: one field at a time, with Next and Skip. The user may stop at any point.
+- Rooms, apartment floor and total building floors use a cylindrical vertical wheel selector, with direct numeric entry available as an alternative. A subtle tick sound is attempted where browser audio is supported; the control must remain usable if audio is unavailable.
+- Clear progress indication, one clear question, selected-state emphasis, and contextual guidance are required at every step.
