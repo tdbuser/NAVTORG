@@ -51,3 +51,14 @@
 - Optional listing details remain collapsed and progressively editable.
 - Source and GitHub Pages copies are synchronized.
 - This is a code-level UI change only. It has not yet been runtime-tested in Safari or desktop browser. Confirm that all form steps, validation, save/edit, filters and import/export still behave correctly.
+
+
+## 2026-12-22 — Amount and phone fields rebuilt
+- Removed duplicate/conflicting price and phone input listeners.
+- Rebuilt amount input normalization using digits-only parsing and integer-safe BigInt formatting; UZS and USD display labels are explicit.
+- Price and optional “price without furniture” use the same amount formatter; values are stored as plain integer strings without grouping spaces.
+- Rebuilt Uzbekistan phone input: accepts local 9-digit input, 998-prefixed and 00998-prefixed pasted numbers; displays +998 XX XXX XX XX and saves canonical +998XXXXXXXXX.
+- Removed the stale hidden “Continue” button and the reset handler reference to its deleted variable.
+- Edit mode now reformats stored prices and phone numbers for display.
+- Submission validates type, deal, positive price and exactly 9 local phone digits.
+- Source and Pages copy synchronized. Browser runtime testing is still pending.
