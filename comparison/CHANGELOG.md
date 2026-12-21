@@ -19,3 +19,12 @@
 - Добавлен цилиндрический числовой wheel для комнат и этажей с ручным вводом и тихим звуковым щелчком при прокрутке (если поддерживается браузером).
 - Дополнительные сведения теперь идут по одному полю с возможностью пропустить шаг.
 - Исправлен сброс мастера после сохранения и возврат к шагу контакта при редактировании.
+
+
+## 2026-12-22 — SOMSACHI-inspired minimal redesign
+- Superseded the red/white V2 palette with black, warm yellow, off-white and white.
+- Replaced the fixed red sidebar with compact top navigation.
+- Simplified the header, cards, controls, statuses and form styling; removed heavy shadows and decorative dashboard panels from the visible layout.
+- Presented the core listing fields together in one compact view; retained optional details and existing handlers.
+- Synchronized the NAVTORG source and Pages copy.
+- Browser runtime and regression checks remain pending.
