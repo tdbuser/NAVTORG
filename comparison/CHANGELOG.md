@@ -46,3 +46,6 @@
 - Added building type, separate furniture extra price, and nearby amenities field.
 - Apartment save validation requires city, rooms, apartment floor, and total building floors; buildings of 1–3 floors are rejected.
 - Synced Pages copy; runtime browser verification remains pending.
+
+
+- Follow-up: opened the details section by default so all apartment facts can be entered in one pass; applied amount formatting and edit restoration to the separate furniture price.
