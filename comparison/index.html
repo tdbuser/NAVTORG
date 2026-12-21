@@ -189,8 +189,8 @@ table{min-width:760px}th,td{padding:13px 12px;border-color:#efefeb}th{background
    <div class="field"><label>Валюта</label><select name="currency" id="priceCurrency"><option value="UZS">Сум (UZS)</option><option value="USD">Доллар (USD)</option></select></div>
    <div class="field"><label>Цена</label><input name="price" type="text" inputmode="numeric" placeholder="Например, 350 000 000" autocomplete="off"></div>
   </div>
-  <p class="step-focus">Откроется цифровая клавиатура. Букв здесь не будет.</p>
-  <button class="btn primary step-next" id="priceNext" type="button" disabled>Продолжить</button>
+  
+  
  </section>
  <section class="wizard-step" id="corePhone">
   <button class="back-step" type="button" data-back="corePrice">← Назад</button>
@@ -222,7 +222,7 @@ table{min-width:760px}th,td{padding:13px 12px;border-color:#efefeb}th{background
   </div>
  </details>
  <div class="formactions"><button class="btn" type="button" id="clearWizard">Очистить форму</button></div>
- <p class="muted" style="font-size:11px;margin-top:10px">Основное объявление сохраняется после четырёх коротких шагов. Дополнительные данные не обязательны.</p>
+ <p class="muted" style="font-size:11px;margin-top:10px">Основные данные можно сохранить сразу. Остальные сведения — по желанию.</p>
 </form>
 </section>
 <section class="page" id="map">
@@ -260,7 +260,7 @@ function renderSourceQueue(){const box=document.getElementById('sourceQueue');if
 function removeSourceLink(id){db.sourceLinks=db.sourceLinks.filter(x=>x.id!==id);save()}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const labels={dashboard:'Обзор',properties:'База объектов',add:'Добавить объект',map:'Карта',leads:'Клиенты',rules:'Правила отбора',settings:'Настройки и данные'};document.getElementById('crumb').textContent=labels[id]||id;window.scrollTo({top:0,behavior:'smooth'});if(id==='properties')renderRows();if(id==='map')renderRegions()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function money(v,c){if(!v)return '—';const amount=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Number(digitsOnly(v)));return c==='USD'?'$ '+amount:amount+' сум'}
+function money(v,c){if(!v)return '—';const amount=new Intl.NumberFormat('ru-RU').format(BigInt(digitsOnly(v)));return c==='USD'?'$ '+amount:amount+' сум'}
 function statusOf(x){if(x.payment==='installment'||x.payment==='credit'||(x.buildingFloors&&Number(x.buildingFloors)<=3))return'rejected';if(x.payment==='unknown'||!x.buildingFloors)return'draft';return'active'}
 function statusLabel(s){return s==='active'?'Допущено':s==='draft'?'На проверке':'Отклонено'}
 function log(message){db.activity.unshift({message,at:new Date().toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})});db.activity=db.activity.slice(0,12)}
@@ -284,8 +284,8 @@ function updateCityOptions(){const region=document.querySelector('[name="region"
 document.querySelector('[name="region"]').addEventListener('change',updateCityOptions);
 updateCityOptions();
 function digitsOnly(value){return String(value??'').replace(/[^0-9]/g,'')}
-function formatAmount(value){const d=digitsOnly(value);return d?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Number(d)):''}
-function readAmount(value){const d=digitsOnly(value);return d&&Number(d)>0?String(Number(d)):''}
+function formatAmount(value){const d=digitsOnly(value);return d?new Intl.NumberFormat('ru-RU').format(BigInt(d)):''}
+function readAmount(value){const d=digitsOnly(value);return d&&BigInt(d)>0n?d.replace(/^0+(?=\\d)/,''):''}
 function formatUzPhone(value){
  let d=digitsOnly(value);
  if(d.startsWith('00998'))d=d.slice(5);else if(d.startsWith('998'))d=d.slice(3);else if(d.length===10&&d.startsWith('0'))d=d.slice(1);
@@ -310,7 +310,7 @@ function showOptional(i){optionalIndex=Math.max(0,Math.min(optionalStepsEls.leng
 function nextOptional(){if(optionalIndex<optionalStepsEls.length-1)showOptional(optionalIndex+1);else{document.getElementById('optionalDone').hidden=false;document.getElementById('optionalNext').disabled=true;document.getElementById('optionalSkip').disabled=true}}
 document.getElementById('optionalNext').addEventListener('click',nextOptional);document.getElementById('optionalSkip').addEventListener('click',nextOptional);
 
-document.getElementById('clearWizard').addEventListener('click',()=>{if(!confirm('Очистить введённые данные?'))return;document.getElementById('propertyForm').reset();editingId=null;showCoreStep(0);showOptional(0);document.getElementById('moreDetails').open=false;priceNext.disabled=true});
+document.getElementById('clearWizard').addEventListener('click',()=>{if(!confirm('Очистить введённые данные?'))return;document.getElementById('propertyForm').reset();editingId=null;showCoreStep(0);showOptional(0);document.getElementById('moreDetails').open=false});
 showCoreStep(0);showOptional(0);
 
 document.getElementById('propertyForm').addEventListener('submit',e=>{
