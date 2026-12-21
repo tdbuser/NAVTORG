@@ -38,3 +38,11 @@
 - Removed stale hidden Continue action and corrected form reset behavior.
 - Validation checks property type, deal type, positive price and nine local phone digits.
 - Runtime browser regression test remains pending.
+
+
+## 2026-12-22 — Seller intake redesigned
+
+- Replaced the sequential seller questionnaire presentation with a one-pass realtor-style form.
+- Added building type, separate furniture extra price, and nearby amenities field.
+- Apartment save validation requires city, rooms, apartment floor, and total building floors; buildings of 1–3 floors are rejected.
+- Synced Pages copy; runtime browser verification remains pending.
