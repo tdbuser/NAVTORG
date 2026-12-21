@@ -151,3 +151,7 @@ Keep the current source URL queue for OLX.uz, Uybor.uz, Telegram, other property
 - Delete a record, export JSON and import it back.
 - Confirm the source URL queue remains available and does not claim automatic import.
 - Confirm V0.1 and its data remain untouched.
+
+
+## 2026-12-22 — Amount and phone validation update
+The canonical specification now requires a single integer amount parser/formatter, explicit UZS/USD display, and one Uzbek phone normalizer. Phone display format is `+998 XX XXX XX XX`; stored format is canonical `+998XXXXXXXXX`. Amount values are stored as plain integer strings without grouping separators. Optional price-without-furniture uses the same formatter. Duplicate listeners and stale Continue action must not be reintroduced.
