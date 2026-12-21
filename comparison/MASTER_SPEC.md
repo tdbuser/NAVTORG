@@ -155,3 +155,20 @@ Keep the current source URL queue for OLX.uz, Uybor.uz, Telegram, other property
 
 ## 2026-12-22 — Amount and phone validation update
 The canonical specification now requires a single integer amount parser/formatter, explicit UZS/USD display, and one Uzbek phone normalizer. Phone display format is `+998 XX XXX XX XX`; stored format is canonical `+998XXXXXXXXX`. Amount values are stored as plain integer strings without grouping separators. Optional price-without-furniture uses the same formatter. Duplicate listeners and stale Continue action must not be reintroduced.
+
+
+## 2026-12-22 — One-pass seller conversation UX
+
+The seller-facing add flow is a single-screen, question-led form styled as a realtor conversation. It should not force users through sequential wizard steps.
+
+### Apartment seller intake
+- Property type and deal type.
+- Location: region, city, microdistrict/address or landmark.
+- Rooms, apartment floor, total building floors, building type (entrance/stairwell or gallery), lift.
+- Asking price and currency, phone.
+- Repair condition, furniture status, optional separate furniture price.
+- Payment terms must be stated; unknown remains under review. Installments/credit/unpaid balance remain prohibited.
+- Nearby parking, kindergarten, school, shops, restaurants, playground, park, clinic and market are optional enrichment, not publication blockers.
+- For apartments, city, rooms, apartment floor and building floors are required; apartment floor cannot exceed total floors; buildings with 1–3 floors are rejected.
+
+The current prototype implements structured fields only. It does not yet understand free-form voice/text as an AI realtor; do not claim otherwise.
