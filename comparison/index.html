@@ -285,7 +285,7 @@ document.querySelector('[name="region"]').addEventListener('change',updateCityOp
 updateCityOptions();
 function digitsOnly(value){return String(value??'').replace(/[^0-9]/g,'')}
 function formatAmount(value){const d=digitsOnly(value);return d?new Intl.NumberFormat('ru-RU').format(BigInt(d)):''}
-function readAmount(value){const d=digitsOnly(value);return d&&BigInt(d)>0n?d.replace(/^0+(?=\\d)/,''):''}
+function readAmount(value){const d=digitsOnly(value);return d&&BigInt(d)>0n?BigInt(d).toString():''}
 function formatUzPhone(value){
  let d=digitsOnly(value);
  if(d.startsWith('00998'))d=d.slice(5);else if(d.startsWith('998'))d=d.slice(3);else if(d.length===10&&d.startsWith('0'))d=d.slice(1);
@@ -318,6 +318,7 @@ document.getElementById('propertyForm').addEventListener('submit',e=>{
  const form=e.currentTarget,x=Object.fromEntries(new FormData(form).entries());
  const validation=document.getElementById('validation'),normalizedPhone=formatUzPhone(x.phone),pd=digitsOnly(normalizedPhone);
  const local=pd.startsWith('998')?pd.slice(3):pd,price=readAmount(x.price);
+ if(!x.type||!x.deal){validation.style.display='block';validation.className='notice error';validation.textContent='Выберите тип недвижимости и тип сделки.';return}
  if(local.length!==9){validation.style.display='block';validation.className='notice error';validation.textContent='Введите полный номер Узбекистана: +998 и 9 цифр.';phoneInput.focus();return}
  if(!price){validation.style.display='block';validation.className='notice error';validation.textContent='Введите цену больше нуля.';document.querySelector('[name="price"]').focus();return}
  x.phone='+998'+local;x.price=price;x.priceNoFurniture=readAmount(x.priceNoFurniture);
