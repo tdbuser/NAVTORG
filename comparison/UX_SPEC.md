@@ -58,3 +58,13 @@ NAVTORG should feel faster and easier than competing property platforms. The use
 - The same workflow remains complete and efficient on desktop.
 - Existing rules for floor count and payment conditions remain unchanged.
 - Existing V2 data and NAVTORG v0.1 remain untouched.
+
+
+## 8. Owner-approved visual direction and source intake — 2026-12-22
+- Visual identity for the current V2 working product: red and white, with restrained dark text and light-gray surfaces. Replace the former green/gold palette in V2 only.
+- Product direction: minimize manual typing; allow adding a listing by pasting its original URL and selecting its source.
+- Required source registry (do not drop any source from future plans): OLX.uz, Uybor.uz, Telegram channels/groups, other Uzbekistan property websites, and direct user-provided URLs.
+- Implement each source as an independent adapter/module so sources can be enabled incrementally without redesigning the common listing workflow.
+- Current MVP step: source URL inbox stores the source, URL, timestamp and pending status in the existing V2 local database. It does not yet scrape, parse, download images, or verify listing data. This limitation must remain explicit in the UI.
+- Keep the full manual listing form as a fallback until each importer is implemented and tested.
+- No fake listings or fabricated statistics. Do not label a source as connected until its adapter is operational and tested.
