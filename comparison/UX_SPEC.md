@@ -137,3 +137,9 @@ The SOMSACHI concept is the governing UX reference: one screen, one obvious next
 - Existing search, filters, edit, delete, JSON import/export, local storage and source URL queue remain available.
 - Existing eligibility rules and V0.1 isolation remain unchanged.
 - Verify on iPhone Safari and desktop before claiming the redesign is fully tested.
+
+
+## 2026-12-22 — Amount and phone consistency
+- Price and optional amount use the same integer-only formatting and parsing rules.
+- Uzbek phone number uses one normalization path, accepts local and international paste formats, and stores canonical E.164-like `+998` plus nine digits.
+- No duplicate input listeners; no hidden action may reference a deleted control.
