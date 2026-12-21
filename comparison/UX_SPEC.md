@@ -109,3 +109,31 @@ For a residential apartment listing, the following are core fields, not optional
 - The optional details area is also progressive: one field at a time, with Next and Skip. The user may stop at any point.
 - Rooms, apartment floor and total building floors use a cylindrical vertical wheel selector, with direct numeric entry available as an alternative. A subtle tick sound is attempted where browser audio is supported; the control must remain usable if audio is unavailable.
 - Clear progress indication, one clear question, selected-state emphasis, and contextual guidance are required at every step.
+
+
+## 13. Owner-approved minimal redesign — 2026-12-22
+
+The SOMSACHI concept is the governing UX reference: one screen, one obvious next action, minimal copy, no extra screens or confirmation steps. NAVTORG adapts this to property listings and must not copy the SMS/geolocation feature itself.
+
+### Screen principles
+- Search and saved listings are the center of the product; dashboard decoration is secondary.
+- One primary yellow action per screen; secondary actions are quiet, neutral controls.
+- Keep navigation compact and labels short. No large sidebar, repeated page breadcrumbs, verbose helper text or unnecessary progress UI.
+- Use a compact listing form: type, deal, currency + price, phone, Save. Do not force users through a wizard.
+- Optional fields remain collapsed and are only shown when the user chooses to enrich a listing.
+- Do not hide critical eligibility or data-quality status; express it with a short label.
+- No fake listings, photos, activity, map data, importer status or metrics.
+
+### Visual tokens
+- Ink #111111; yellow #FFD400; background #F5F5F1; surface #FFFFFF; border #E7E7E2; muted text #77776F.
+- No red accent, gradients, heavy shadows or ornamental illustration.
+- Rounded corners are restrained (8–14 px); touch targets remain comfortable on phones.
+- Support iPhone Safari and desktop widths, keyboard navigation, visible focus and reduced motion.
+
+### Acceptance
+- A new user can locate search and the add action without reading a guide.
+- A basic listing can be saved on one compact screen with one submit action.
+- Optional details do not occupy the initial screen.
+- Existing search, filters, edit, delete, JSON import/export, local storage and source URL queue remain available.
+- Existing eligibility rules and V0.1 isolation remain unchanged.
+- Verify on iPhone Safari and desktop before claiming the redesign is fully tested.
