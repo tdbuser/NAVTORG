@@ -44,3 +44,15 @@ The previous red/white, multi-step-heavy visual direction is superseded. Use SOM
 
 ### Current implementation status
 A CSS-first redesign has been committed to comparison/index.html and synced to door/navtorg-v2/index.html. The presentation override shows the core wizard sections together as a compact form while retaining existing JavaScript handlers. This needs real iPhone Safari and desktop regression testing; do not claim tested.
+
+
+## Handoff update — final minimal pass
+
+- Canonical product and technical requirements: MASTER_SPEC.md, section “Canonical full technical specification for the redesigned V2”.
+- Visual tokens and layout rules: DESIGN_SYSTEM.md.
+- Source HTML latest commit: 690f0dc3f3a333fcae3d56bc996056158e767128.
+- Pages copy latest commit: c64667d1959539942668f9615386c0aedfa47422.
+- Master specification latest commit: f42b2274f83c543ff5f84f46e823901f3ffcb8ed.
+- The form visually shows type, deal, currency/price and phone together; redundant wizard heading/progress/Continue control are hidden. Save remains the only primary form action.
+- Source and Pages HTML copies were synchronized with matching content SHA.
+- No browser runtime test has been completed. Next: open the Pages URL on iPhone Safari and desktop; test save, invalid input, edit, optional details, search/filter, import/export and rule statuses before further UI refinement.
