@@ -28,3 +28,13 @@
 - Presented the core listing fields together in one compact view; retained optional details and existing handlers.
 - Synchronized the NAVTORG source and Pages copy.
 - Browser runtime and regression checks remain pending.
+
+
+## 2026-12-22 — Rebuilt amount and phone handling
+- Replaced duplicate amount and phone event handlers with one formatter per input.
+- Integer amounts are grouped for display, parsed as digits only and stored as integer strings; USD uses a `$` prefix and UZS uses `сум`.
+- Applied the same formatter to the optional amount without furniture.
+- Uzbekistan phone input accepts 9 local digits or a pasted +998 / 998 / 00998 number, displays a consistent +998 XX XXX XX XX format and stores canonical +998XXXXXXXXX.
+- Removed stale hidden Continue action and corrected form reset behavior.
+- Validation checks property type, deal type, positive price and nine local phone digits.
+- Runtime browser regression test remains pending.
