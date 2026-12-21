@@ -90,3 +90,13 @@ For a residential apartment listing, the following are core fields, not optional
 - Removed the fabricated activity chart; empty state explains that real history must accumulate first.
 - This starter city list is not yet a complete official mahalla/district registry. Do not present it as exhaustive.
 - Runtime testing on iPhone Safari and desktop has not yet been performed; code-level changes are committed, not yet certified as fully working.
+
+
+## 11. Owner-approved fast publish flow — 2026-12-22
+- The primary add experience must not feel like a long property questionnaire.
+- A user should be able to publish/save a basic listing with three short actions: choose property type, choose sale/rent mode, then save after entering only the required contact phone and price/currency.
+- Core form: property type, deal type, contact phone, currency and price.
+- Region, city/district, address, rooms, apartment floor, building floors, area, lift, repair, furniture, payment details, video and description are in a collapsed optional “Дополнить объявление” section.
+- The saved listing remains editable. The user can return from the listings table using “Дополнить”, fill optional fields and save changes without creating a duplicate.
+- If information needed for NAVTORG's eligibility rules is absent, preserve the listing but mark it for review; do not block basic saving.
+- Invalid phone or missing/invalid price still blocks saving because a listing must be contactable and have a stated price.
