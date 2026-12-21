@@ -74,3 +74,9 @@
 - Optional details are visible in the expanded secondary section; this prototype still saves to browser-local storage only.
 - Source HTML and Pages copy synchronized to identical content SHA `2606614a2400c7492de0d3a96df4463ff3654f28`.
 - Runtime test in iPhone Safari/desktop has not been performed.
+
+
+### Follow-up adjustment — 2026-12-22
+- The optional-details section is expanded by default so required apartment location/room/floor/building-floor fields are visible during the same pass; the seller can collapse it if needed.
+- The separate furniture price now uses the same digit grouping formatter and is restored correctly when editing a saved listing.
+- Source and Pages copy now share content SHA `1f91ea60e0e9c1347d9937aab07e48d8215858ea`.
