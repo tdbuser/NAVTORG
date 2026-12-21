@@ -39,7 +39,7 @@ NAVTORG should feel faster and easier than competing property platforms. The use
 ## 5. Trust and product quality
 - No fake activity, fake listings, fabricated metrics or misleading “working” labels.
 - Explain what is saved locally and what is not synchronized. Do not imply multi-user sync until a backend exists.
-- Keep the interface visually calm, fresh and consistent. Use the existing dark-green / warm-gold V2 direction without overloading screens.
+- Keep the interface visually calm, fresh and consistent. The owner-approved V2 direction is red and white, with restrained dark text and light-gray surfaces.
 - Keep all labels explicit; icons must not replace words on important actions.
 - Accessibility: sufficient contrast, screen-reader labels, keyboard operation, reduced-motion support and scalable text.
 
@@ -68,3 +68,25 @@ NAVTORG should feel faster and easier than competing property platforms. The use
 - Current MVP step: source URL inbox stores the source, URL, timestamp and pending status in the existing V2 local database. It does not yet scrape, parse, download images, or verify listing data. This limitation must remain explicit in the UI.
 - Keep the full manual listing form as a fallback until each importer is implemented and tested.
 - No fake listings or fabricated statistics. Do not label a source as connected until its adapter is operational and tested.
+
+
+## 9. Required listing fields — owner clarification, 2026-12-22
+For a residential apartment listing, the following are core fields, not optional metadata:
+- Property type (apartment, house, land, commercial, etc.).
+- Deal intent: sale, long-term rent, or daily rent.
+- Contact phone number. For Uzbekistan numbers, normalize and validate the +998 country code and nine local digits. A listing without a usable contact number must not be treated as complete.
+- Region and city/district. On region selection, offer known city/district suggestions immediately; retain free-text entry for locations not yet in the local list.
+- Room count.
+- Apartment floor and total building floors.
+- Currency must be selected before entering the price: UZS or USD. Never infer or silently convert currency.
+- Price entry uses the numeric keypad and grouped thousands. Do not force users to scroll through huge monetary values.
+
+## 10. Implemented in current V2 form — 2026-12-22
+- Required phone field with +998 formatting and validation.
+- Required deal selection (sale / long-term rent / daily rent).
+- Required room count and native select pickers for apartment floor and total building floors (on iPhone Safari the OS controls the picker presentation).
+- Currency selector appears before the price field; price uses numeric input mode and grouped digit formatting.
+- Region selector includes all Uzbekistan regions / Republic of Karakalpakstan; city suggestions are filtered by selected region for the included starter list, with free-text fallback.
+- Removed the fabricated activity chart; empty state explains that real history must accumulate first.
+- This starter city list is not yet a complete official mahalla/district registry. Do not present it as exhaustive.
+- Runtime testing on iPhone Safari and desktop has not yet been performed; code-level changes are committed, not yet certified as fully working.
